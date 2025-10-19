@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System Histology-Interactive Quiz (UMST)</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --card:#f7f7f8;
+      --ink:#111827;
+      --muted:#6b7280;
+      --accent:#2563eb;
+      --navy:#1e3a8a;
+      --ok:#16a34a;
+      --error:#dc2626;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{ margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji"; color:var(--ink); background:var(--bg); line-height:1.5; }
+    header{ padding:16px 12px 6px; text-align:center; }
+    .logo-wrap{ display:flex; justify-content:center; }
+    .logo-wrap img{ height:72px; width:auto; object-fit:contain; }
+    .uni, .fac, .title{ margin:6px 0 0; color:var(--navy); font-weight:800; line-height:1.2; }
+    .uni{ font-size:clamp(1.1rem, 2.2vw, 1.5rem); }
+    .fac{ font-size:clamp(1.05rem, 2vw, 1.3rem); }
+    .title{ font-size:clamp(1.15rem, 2.6vw, 1.6rem); }
+    p.subtitle{ margin:4px 0 0; color:var(--muted); font-size:.95rem; }
+    main{ max-width:900px; margin:16px auto 100px; padding:0 12px 24px; }
+    .card{ background:var(--card); border-radius:var(--radius); padding:16px; margin:12px 0; box-shadow:0 1px 2px rgba(0,0,0,.05); position:relative; }
+    .q{ font-weight:600; margin:0 0 8px; }
+    .stem{ margin:0 0 6px; color:#111827; }
+    .options label{ display:block; padding:8px 10px; border:1px solid #e5e7eb; border-radius:10px; margin:8px 0; background:#fff; cursor:pointer; }
+    .options input[type="radio"]{ margin-right:8px; transform:translateY(1px); }
+    .feedback{ display:none; margin-top:8px; padding:10px 12px; border-left:4px solid transparent; background:#fff; border-radius:10px; font-size:.95rem; }
+    .feedback.correct{ border-left-color:var(--ok); }
+    .feedback.incorrect{ border-left-color:var(--error); }
+    .muted{ color:var(--muted) }
+    .perq-controls{ margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; }
+    button{ appearance:none; border:none; border-radius:12px; padding:10px 16px; font-weight:600; cursor:pointer; background:var(--accent); color:#fff; }
+    button.ghost{ background:#fff; color:#111827; border:1px solid #e5e7eb; }
+    button.secondary{ background:#111827; color:#fff; }
+    button:disabled{ opacity:.55; cursor:not-allowed; }
+    .score{ text-align:center; margin:12px 0 0; font-weight:700; }
+    footer{ max-width:900px; margin:0 auto 24px; padding:0 12px; color:var(--muted); font-size:.9rem; text-align:center; }
+    .answer-key{ margin-top:8px; display:none; font-size:.95rem; }
+    .mini{ display:inline-block; padding:2px 8px; border-radius:999px; font-size:.8rem; margin-left:6px; border:1px solid #e5e7eb; background:#fff; color:#111827; }
+    .global-controls{ position:sticky; bottom:0; left:0; right:0; background:rgba(255,255,255,.95); backdrop-filter:saturate(120%) blur(4px); border-top:1px solid #e5e7eb; padding:12px; display:flex; gap:8px; justify-content:center; z-index:10; flex-wrap:wrap; }
+    .tag{ font-size:.8rem; color:#374151; background:#e5e7eb; border-radius:999px; padding:2px 8px; margin-left:6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-wrap">
+      <img src="logo-umst.png" alt="UMST University Logo" />
+    </div>
+    <div class="uni">University of Medical Sciences & Technology </div>
+    <div class="fac">Faculty of Medicine</div>
+    <div class="title">System Histology-Interactive Quiz-1-Lecture-1</div>
+    <p class="subtitle">22 MCQs • Review questions General histolgoy and Frist lectuer System hisotolgy </p>
+  </header>
+
+  <main id="quiz">
+
+    <!-- 10 Simple Epithelium Questions (Q1–Q10) -->
+    <section class="card" data-correct="b"><p class="q">Q1. Epithelium Basics</p><p class="stem">Which statement best describes epithelial tissue?</p><div class="options"><label><input type="radio" name="q1" value="a"> Highly vascular with abundant matrix</label><label><input type="radio" name="q1" value="b"> Avascular sheets of closely packed cells</label><label><input type="radio" name="q1" value="c"> Loose cells embedded in ground substance</label><label><input type="radio" name="q1" value="d"> Primarily contractile tissue</label></div><div class="perq-controls"><button class="checkBtn" data-name="q1">Check Answer</button><span class="tag">Epithelium</span></div><div class="feedback">Correct: <strong>B</strong>. Epithelia are avascular, cohesive cell sheets over a basement membrane.</div></section>
+
+    <section class="card" data-correct="a"><p class="q">Q2. Layering</p><p class="stem">“Simple epithelium” means:</p><div class="options"><label><input type="radio" name="q2" value="a"> One cell layer thick</label><label><input type="radio" name="q2" value="b"> Two or more layers</label><label><input type="radio" name="q2" value="c"> Mixed cell shapes in one layer</label><label><input type="radio" name="q2" value="d"> Pseudostratified arrangement</label></div><div class="perq-controls"><button class="checkBtn" data-name="q2">Check Answer</button><span class="tag">Epithelium</span></div><div class="feedback">Correct: <strong>A</strong>. Simple epithelia have a single layer of cells in contact with basement membrane.</div></section>
+
+    <section class="card" data-correct="d"><p class="q">Q3. Shape Classification</p><p class="stem">Which combination pairs a shape with a correct example?</p><div class="options"><label><input type="radio" name="q3" value="a"> Cuboidal — epidermis</label><label><input type="radio" name="q3" value="b"> Columnar — alveoli</label><label><input type="radio" name="q3" value="c"> Squamous — intestinal villi</label><label><input type="radio" name="q3" value="d"> Transitional — urinary bladder</label></div><div class="perq-controls"><button class="checkBtn" data-name="q3">Check Answer</button><span class="tag">Epithelium</span></div><div class="feedback">Correct: <strong>D</strong>. Transitional (urothelium) lines the urinary tract, especially bladder and ureters.</div></section>
+
+    <section class="card" data-correct="c"><p class="q">Q4. Pseudostratified Epithelium</p><p class="stem">Pseudostratified ciliated columnar epithelium with goblet cells typically lines the:</p><div class="options"><label><input type="radio" name="q4" value="a"> Small intestine</label><label><input type="radio" name="q4" value="b"> Renal corpuscle</label><label><input type="radio" name="q4" value="c"> Trachea</label><label><input type="radio" name="q4" value="d"> Epidermis</label></div><div class="perq-controls"><button class="checkBtn" data-name="q4">Check Answer</button><span class="tag">Epithelium</span></div><div class="feedback">Correct: <strong>C</strong>. The trachea and bronchi have ciliated pseudostratified columnar epithelium with goblet cells.</div></section>
+
+    <section class="card" data-correct="a"><p class="q">Q5. Simple Squamous — Function</p><p class="stem">Simple squamous epithelium is specialized for:</p><div class="options"><label><input type="radio" name="q5" value="a"> Rapid diffusion/filtration</label><label><input type="radio" name="q5" value="b"> Protein secretion</label><label><input type="radio" name="q5" value="c"> Mechanical protection</label><label><input type="radio" name="q5" value="d"> Stretch accommodation</label></div><div class="perq-controls"><button class="checkBtn" data-name="q5">Check Answer</button><span class="tag">Epithelium</span></div><div class="feedback">Correct: <strong>A</strong>. Thin, flat cells facilitate diffusion (alveoli, endothelium, Bowman’s capsule).</div></section>
+
+    <section class="card" data-correct="b"><p class="q">Q6. Stratified Squamous Keratinized</p><p class="stem">Keratinized stratified squamous epithelium is characteristic of the:</p><div class="options"><label><input type="radio" name="q6" value="a"> Esophagus</label><label><input type="radio" name="q6" value="b"> Epidermis of skin</label><label><input type="radio" name="q6" value="c"> Urinary bladder</label><label><input type="radio" name="q6" value="d"> Endothelium</label></div><div class="perq-controls"><button class="checkBtn" data-name="q6">Check Answer</button><span class="tag">Epithelium</span></div><div class="feedback">Correct: <strong>B</strong>. The epidermis is keratinized for protection and water barrier.</div></section>
+
+    <section class="card" data-correct="d"><p class="q">Q7. Microvilli vs. Cilia</p><p class="stem">Microvilli primarily function to:</p><div class="options"><label><input type="radio" name="q7" value="a"> Propel mucus</label><label><input type="radio" name="q7" value="b"> Move the ovum</label><label><input type="radio" name="q7" value="c"> Generate action potentials</label><label><input type="radio" name="q7" value="d"> Increase absorptive surface area</label></div><div class="perq-controls"><button class="checkBtn" data-name="q7">Check Answer</button><span class="tag">Epithelium</span></div><div class="feedback">Correct: <strong>D</strong>. Microvilli amplify apical surface area for absorption (e.g., intestinal enterocytes).</div></section>
+
+    <section class="card" data-correct="a"><p class="q">Q8. Basement Membrane</p><p class="stem">The basement membrane is directly produced by:</p><div class="options"><label><input type="radio" name="q8" value="a"> Epithelial cells and underlying connective tissue</label><label><input type="radio" name="q8" value="b"> Only epithelial cells</label><label><input type="radio" name="q8" value="c"> Only fibroblasts</label><label><input type="radio" name="q8" value="d"> Smooth muscle cells</label></div><div class="perq-controls"><button class="checkBtn" data-name="q8">Check Answer</button><span class="tag">Epithelium</span></div><div class="feedback">Correct: <strong>A</strong>. Basal lamina (epithelium) + reticular lamina (connective tissue) form the basement membrane.</div></section>
+
+    <section class="card" data-correct="c"><p class="q">Q9. Goblet Cells</p><p class="stem">Goblet cells are specialized epithelial cells that primarily:</p><div class="options"><label><input type="radio" name="q9" value="a"> Absorb nutrients</label><label><input type="radio" name="q9" value="b"> Conduct impulses</label><label><input type="radio" name="q9" value="c"> Secrete mucus</label><label><input type="radio" name="q9" value="d"> Contract to move villi</label></div><div class="perq-controls"><button class="checkBtn" data-name="q9">Check Answer</button><span class="tag">Epithelium</span></div><div class="feedback">Correct: <strong>C</strong>. Goblet cells produce mucins forming protective mucus layers.</div></section>
+
+    <section class="card" data-correct="b"><p class="q">Q10. Transitional Epithelium Feature</p><p class="stem">A key feature enabling bladder stretch is the presence of:</p><div class="options"><label><input type="radio" name="q10" value="a"> Intercalated discs</label><label><input type="radio" name="q10" value="b"> Umbrella cells with plaques</label><label><input type="radio" name="q10" value="c"> Keratohyalin granules</label><label><input type="radio" name="q10" value="d"> Tight junctions only</label></div><div class="perq-controls"><button class="checkBtn" data-name="q10">Check Answer</button><span class="tag">Epithelium</span></div><div class="feedback">Correct: <strong>B</strong>. Urothelial umbrella cells have rigid plaques and hinge regions allowing expansion.</div></section>
+
+    <!-- 12 Clinical Questions (Q11–Q22) -->
+    <section class="card" data-correct="c"><p class="q">Q11. Liver Architecture</p><p class="stem">A 45-year-old with chronic hepatitis C shows portal–central bridging fibrosis on biopsy. Which normal structural unit is most useful for understanding blood flow and injury gradients across the lobule?</p><div class="options"><label><input type="radio" name="q11" value="a"> Classic hepatic lobule (centered on portal triad)</label><label><input type="radio" name="q11" value="b"> Hepatic plate (row of hepatocytes)</label><label><input type="radio" name="q11" value="c"> Hepatic acinus of Rappaport (zones 1–3)</label><label><input type="radio" name="q11" value="d"> Portal lobule (centered on bile duct)</label></div><div class="perq-controls"><button class="checkBtn" data-name="q11">Check Answer</button><span class="tag">Liver</span></div><div class="feedback">Correct: <strong>C</strong>. The hepatic acinus (zones 1→3) explains oxygen/nutrient gradients and vulnerability patterns; zone 3 near central veins is most hypoxic and injury-prone.</div></section>
+
+    <section class="card" data-correct="b"><p class="q">Q12. Pancreas — Endocrine Cells</p><p class="stem">A patient with fasting hypoglycemia has an islet-cell tumor secreting insulin. Which cell type is the likely origin?</p><div class="options"><label><input type="radio" name="q12" value="a"> α cells</label><label><input type="radio" name="q12" value="b"> β cells</label><label><input type="radio" name="q12" value="c"> δ cells</label><label><input type="radio" name="q12" value="d"> PP (F) cells</label></div><div class="perq-controls"><button class="checkBtn" data-name="q12">Check Answer</button><span class="tag">Pancreas</span></div><div class="feedback">Correct: <strong>B</strong>. Pancreatic β cells secrete insulin; α → glucagon, δ → somatostatin, PP → pancreatic polypeptide.</div></section>
+
+    <section class="card" data-correct="a"><p class="q">Q13. Respiratory Epithelium</p><p class="stem">A chronic smoker develops persistent cough with excessive mucus. Which epithelial adaptation in the bronchi best explains impaired mucociliary clearance?</p><div class="options"><label><input type="radio" name="q13" value="a"> Squamous metaplasia of pseudostratified ciliated epithelium</label><label><input type="radio" name="q13" value="b"> Hyperplasia of type I pneumocytes</label><label><input type="radio" name="q13" value="c"> Replacement of goblet cells with Clara (club) cells</label><label><input type="radio" name="q13" value="d"> Increased basal cell apoptosis</label></div><div class="perq-controls"><button class="checkBtn" data-name="q13">Check Answer</button><span class="tag">Respiratory</span></div><div class="feedback">Correct: <strong>A</strong>. Chronic irritation causes squamous metaplasia, reducing cilia and impairing mucus clearance, predisposing to infection.</div></section>
+
+    <section class="card" data-correct="d"><p class="q">Q14. Kidney Filtration Barrier</p><p class="stem">Proteinuria in a diabetic patient suggests damage to which component of the glomerular filtration barrier?</p><div class="options"><label><input type="radio" name="q14" value="a"> Parietal layer of Bowman’s capsule</label><label><input type="radio" name="q14" value="b"> Mesangial cells</label><label><input type="radio" name="q14" value="c"> Fenestrated endothelium only</label><label><input type="radio" name="q14" value="d"> Glomerular basement membrane with podocyte slit diaphragms</label></div><div class="perq-controls"><button class="checkBtn" data-name="q14">Check Answer</button><span class="tag">Renal</span></div><div class="feedback">Correct: <strong>D</strong>. GBM charge/size selectivity and podocyte slit diaphragms are critical; their damage permits protein leakage.</div></section>
+
+    <section class="card" data-correct="b"><p class="q">Q15. Skin — Epidermal Layers</p><p class="stem">A burn limited to the epidermis heals without scarring due to stem cells residing primarily in which structure?</p><div class="options"><label><input type="radio" name="q15" value="a"> Stratum corneum</label><label><input type="radio" name="q15" value="b"> Stratum basale (germinativum)</label><label><input type="radio" name="q15" value="c"> Stratum lucidum</label><label><input type="radio" name="q15" value="d"> Papillary dermis</label></div><div class="perq-controls"><button class="checkBtn" data-name="q15">Check Answer</button><span class="tag">Skin</span></div><div class="feedback">Correct: <strong>B</strong>. Basal keratinocytes are mitotically active stem cells responsible for epidermal renewal.</div></section>
+
+    <section class="card" data-correct="c"><p class="q">Q16. Thyroid Physiology</p><p class="stem">A patient with diffuse goiter has elevated T3/T4 and suppressed TSH. Which histologic change in thyroid follicles is most likely?</p><div class="options"><label><input type="radio" name="q16" value="a"> Enlarged follicles filled with dense colloid</label><label><input type="radio" name="q16" value="b"> Flattened epithelium with decreased endocytosis</label><label><input type="radio" name="q16" value="c"> Columnar follicular epithelium with scalloped colloid</label><label><input type="radio" name="q16" value="d"> Follicle obliteration with adipose replacement</label></div><div class="perq-controls"><button class="checkBtn" data-name="q16">Check Answer</button><span class="tag">Endocrine</span></div><div class="feedback">Correct: <strong>C</strong>. Hyperactive follicles show tall cells and scalloped colloid from increased endocytosis.</div></section>
+
+    <section class="card" data-correct="a"><p class="q">Q17. GI Tract Regional ID</p><p class="stem">Biopsy from GI tract shows villi, crypts, and Brunner glands in the submucosa. Which site?</p><div class="options"><label><input type="radio" name="q17" value="a"> Duodenum</label><label><input type="radio" name="q17" value="b"> Jejunum</label><label><input type="radio" name="q17" value="c"> Ileum</label><label><input type="radio" name="q17" value="d"> Colon</label></div><div class="perq-controls"><button class="checkBtn" data-name="q17">Check Answer</button><span class="tag">GI</span></div><div class="feedback">Correct: <strong>A</strong>. Brunner glands (alkaline mucus) are characteristic of the duodenal submucosa.</div></section>
+
+    <section class="card" data-correct="d"><p class="q">Q18. Male Reproductive</p><p class="stem">Infertility evaluation shows normal testosterone but impaired sperm maturation. Dysfunction of which structure is most likely?</p><div class="options"><label><input type="radio" name="q18" value="a"> Seminiferous tubules</label><label><input type="radio" name="q18" value="b"> Leydig cells</label><label><input type="radio" name="q18" value="c"> Prostate gland</label><label><input type="radio" name="q18" value="d"> Epididymis</label></div><div class="perq-controls"><button class="checkBtn" data-name="q18">Check Answer</button><span class="tag">Reproductive (Male)</span></div><div class="feedback">Correct: <strong>D</strong>. Epididymis is responsible for sperm maturation, motility acquisition, and storage.</div></section>
+
+    <section class="card" data-correct="b"><p class="q">Q19. Female Reproductive — Endometrium</p><p class="stem">Endometrial biopsy shows coiled glands with saw-tooth appearance and edematous stroma, consistent with progesterone effect. Which phase is this?</p><div class="options"><label><input type="radio" name="q19" value="a"> Menstrual</label><label><input type="radio" name="q19" value="b"> Secretory</label><label><input type="radio" name="q19" value="c"> Proliferative</label><label><input type="radio" name="q19" value="d"> Atrophic</label></div><div class="perq-controls"><button class="checkBtn" data-name="q19">Check Answer</button><span class="tag">Reproductive (Female)</span></div><div class="feedback">Correct: <strong>B</strong>. The secretory phase shows progesterone-driven coiled glands and stromal edema.</div></section>
+
+    <section class="card" data-correct="a"><p class="q">Q20. Lymph Node Architecture</p><p class="stem">A vaccine response involves B-cell proliferation with germinal center formation. Where in a lymph node does this occur?</p><div class="options"><label><input type="radio" name="q20" value="a"> Cortex — lymphoid follicles</label><label><input type="radio" name="q20" value="b"> Paracortex — T-cell zone</label><label><input type="radio" name="q20" value="c"> Medullary cords</label><label><input type="radio" name="q20" value="d"> Medullary sinuses</label></div><div class="perq-controls"><button class="checkBtn" data-name="q20">Check Answer</button><span class="tag">Lymphoid</span></div><div class="feedback">Correct: <strong>A</strong>. B cells proliferate in cortical follicles/germinal centers; paracortex is T-cell rich.</div></section>
+
+    <section class="card" data-correct="c"><p class="q">Q21. Adrenal Gland Zonation</p><p class="stem">A patient on chronic ACE inhibitors shows low aldosterone. Which adrenal zone produces aldosterone?</p><div class="options"><label><input type="radio" name="q21" value="a"> Zona reticularis</label><label><input type="radio" name="q21" value="b"> Zona fasciculata</label><label><input type="radio" name="q21" value="c"> Zona glomerulosa</label><label><input type="radio" name="q21" value="d"> Adrenal medulla</label></div><div class="perq-controls"><button class="checkBtn" data-name="q21">Check Answer</button><span class="tag">Endocrine</span></div><div class="feedback">Correct: <strong>C</strong>. Zona glomerulosa → mineralocorticoids; fasciculata → glucocorticoids; reticularis → androgens; medulla → catecholamines.</div></section>
+
+    <section class="card" data-correct="d"><p class="q">Q22. Heart Wall</p><p class="stem">After a transmural MI, replacement fibrosis occurs in the affected region. Which cardiac layer is primarily responsible for contractile force and is most damaged?</p><div class="options"><label><input type="radio" name="q22" value="a"> Endocardium</label><label><input type="radio" name="q22" value="b"> Epicardium</label><label><input type="radio" name="q22" value="c"> Purkinje fiber network</label><label><input type="radio" name="q22" value="d"> Myocardium</label></div><div class="perq-controls"><button class="checkBtn" data-name="q22">Check Answer</button><span class="tag">Cardiovascular</span></div><div class="feedback">Correct: <strong>D</strong>. The myocardium is the contractile layer; infarction replaces necrotic myocytes with fibrous scar.</div></section>
+
+    <div class="card">
+      <p class="q">Your Results</p>
+      <div id="summary" class="muted">Submit each question to see feedback. The score updates live.</div>
+      <div id="answerKey" class="answer-key"></div>
+    </div>
+  </main>
+
+  <div class="global-controls">
+    <button id="showKeyBtn" class="secondary">Show Answer Key</button>
+    <button id="resetBtn" class="ghost">Reset Quiz</button>
+    <div id="liveScore" class="score">Score: 0/22</div>
+  </div>
+
+  <footer>
+    <p> Quiz Programming &amp; Interactive Design: <strong>Dr. Salaheldin Terair</strong> <span class="mini">Developer</span></p>
+    <p>&copy; 2025 Ibn Sina University. All rights reserved.</p>
+  </footer>
+
+  <script>
+    (function(){
+      const cards = Array.from(document.querySelectorAll('main section.card'));
+      const showKeyBtn = document.getElementById('showKeyBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const keyBox = document.getElementById('answerKey');
+      const summary = document.getElementById('summary');
+      const liveScore = document.getElementById('liveScore');
+      let total = cards.length;
+      let correctCount = 0;
+
+      function updateScore(){
+        liveScore.textContent = `Score: ${correctCount}/${total}`;
+        if(correctCount === total){
+          summary.innerHTML = '<strong>Excellent!</strong> You answered all questions correctly.';
+        }
+      }
+
+      function lockCard(card){
+        card.querySelectorAll('input[type="radio"]').forEach(r => r.disabled = true);
+        const checkBtn = card.querySelector('.checkBtn');
+        if(checkBtn){ checkBtn.disabled = true; checkBtn.textContent = 'Checked'; }
+      }
+
+      cards.forEach((card, idx) => {
+        const checkBtn = card.querySelector('.checkBtn');
+        const name = checkBtn ? checkBtn.dataset.name : null;
+        const fb = card.querySelector('.feedback');
+        if(!checkBtn || !name) return;
+
+        checkBtn.disabled = true;
+        card.querySelectorAll('input[type="radio"]').forEach(r => {
+          r.addEventListener('change', () => checkBtn.disabled = false);
+        });
+
+        checkBtn.addEventListener('click', () => {
+          const chosen = (card.querySelector('input[name="'+name+'"]:checked')||{}).value;
+          const correct = (card.dataset.correct||'').toLowerCase();
+          if(!chosen){
+            fb.style.display = 'block';
+            fb.className = 'feedback incorrect';
+            fb.innerHTML = 'Please select an option to receive feedback.';
+            return;
+          }
+          if(chosen === correct){
+            if(!card.dataset.counted){
+              correctCount++;
+              card.dataset.counted = '1';
+              updateScore();
+            }
+            fb.style.display = 'block';
+            fb.className = 'feedback correct';
+            fb.innerHTML = '✅ Correct. ' + fb.innerHTML;
+          }else{
+            fb.style.display = 'block';
+            fb.className = 'feedback incorrect';
+            fb.innerHTML = '❌ Incorrect. ' + fb.innerHTML;
+          }
+          lockCard(card);
+          const next = cards[idx+1];
+          if(next){ next.scrollIntoView({behavior:'smooth', block:'start'}); }
+        });
+      });
+
+      function showKey(){
+        let out = '<strong>Answer Key</strong><ol>';
+        cards.forEach((card, idx) => {
+          const c = (card.dataset.correct||'').toUpperCase();
+          out += `<li>Q${idx+1}: <strong>${c}</strong></li>`;
+        });
+        out += '</ol>';
+        keyBox.innerHTML = out;
+        keyBox.style.display = 'block';
+        window.scrollTo({top: document.body.scrollHeight, behavior:'smooth'});
+      }
+
+      function resetQuiz(){
+        correctCount = 0; updateScore();
+        keyBox.style.display = 'none'; keyBox.innerHTML = '';
+        summary.textContent = 'Submit each question to see feedback. The score updates live.';
+        cards.forEach((card) => {
+          delete card.dataset.counted;
+          card.querySelectorAll('input[type="radio"]').forEach(r => { r.checked = false; r.disabled = false; });
+          const fb = card.querySelector('.feedback');
+          fb.style.display = 'none'; fb.className = 'feedback';
+          const checkBtn = card.querySelector('.checkBtn');
+          if(checkBtn){ checkBtn.disabled = true; checkBtn.textContent = 'Check Answer'; }
+        });
+        window.scrollTo({top:0, behavior:'smooth'});
+      }
+
+      updateScore();
+      showKeyBtn.addEventListener('click', showKey);
+      resetBtn.addEventListener('click', resetQuiz);
+    })();
+  </script>
+</body>
+</html>
